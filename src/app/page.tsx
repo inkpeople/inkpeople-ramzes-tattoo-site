@@ -38,22 +38,33 @@ export default function Home() {
         </div>
       </header>
 
-      <section className="hero" id="top">
+      <section className="hero hero-noerline" id="top">
         <div className="hero-inner">
-          <div className="eyebrow">Тату-мастер · Новосибирск</div>
-          <h1>ТВОЯ ИДЕЯ.<span>ТВОЯ КОЖА.</span></h1>
-          <p className="hero-copy">Создаю татуировки, которые становятся частью твоей истории. Индивидуальный подход, авторские эскизы и внимание к каждой детали.</p>
-          <div className="hero-actions">
-            <a className="button" href={VK} target="_blank" rel="noreferrer">Обсудить идею <ArrowUpRight size={15}/></a>
-            <a className="button secondary" href="#works">Смотреть работы <ArrowDown size={15}/></a>
+          <div className="hero-content">
+            <div className="eyebrow">Персональный тату-мастер <i/> Новосибирск</div>
+            <p className="hero-index">RAMZES TATTOO ARTIST <span>— EST. 2019</span></p>
+            <h1>ТВОЯ ИДЕЯ.<span>ТВОЯ ИСТОРИЯ.</span></h1>
+            <p className="hero-copy">Не повторяю чужое. Создаю татуировки с характером — от первой идеи до композиции, которая органично становится частью тебя.</p>
+            <div className="hero-actions">
+              <a className="button" href={VK} target="_blank" rel="noreferrer">Обсудить проект <ArrowUpRight size={15}/></a>
+              <a className="button secondary" href="#works">Смотреть работы <ArrowDown size={15}/></a>
+            </div>
+            <div className="hero-bottom">
+              <div><strong>2019</strong>год начала пути</div>
+              <div><strong>1000+</strong>клиентов</div>
+              <div><strong>03</strong>направления</div>
+            </div>
           </div>
-          <div className="hero-bottom">
-            <div><strong>С 2019</strong>в профессии</div>
-            <div><strong>1000+</strong>клиентов</div>
-            <div><strong>3</strong>направления</div>
+          <div className="hero-visual" aria-hidden="true">
+            <div className="hero-visual-top"><span>AUTHOR<br/>TATTOO</span><span>54°59' N<br/>82°54' E</span></div>
+            <div className="hero-monogram">R<span>.</span></div>
+            <div className="hero-orbit hero-orbit-one"/>
+            <div className="hero-orbit hero-orbit-two"/>
+            <div className="hero-visual-bottom"><span>LINE / FORM / MEANING</span><span>01 — 03</span></div>
+            <div className="hero-vertical">INDIVIDUAL PROJECTS · NOVOSIBIRSK</div>
           </div>
-          <div className="hero-stamp" aria-hidden="true">INK YOUR STORY</div>
         </div>
+        <div className="hero-edge-label">INK YOUR STORY <span>SCROLL TO EXPLORE ↓</span></div>
       </section>
 
       <section className="section styles" id="styles">
