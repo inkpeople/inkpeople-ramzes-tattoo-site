@@ -56,7 +56,7 @@ export default function Home() {
             </div>
           </div>
           <div className="hero-visual" aria-hidden="true">
-            <div className="hero-visual-top"><span>AUTHOR<br/>TATTOO</span><span>54°59' N<br/>82°54' E</span></div>
+            <div className="hero-visual-top"><span>AUTHOR<br/>TATTOO</span><span>54°59′ N<br/>82°54′ E</span></div>
             <div className="hero-monogram">R<span>.</span></div>
             <div className="hero-orbit hero-orbit-one"/>
             <div className="hero-orbit hero-orbit-two"/>
