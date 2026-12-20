@@ -1,21 +1,33 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "RAMZES TATTOO — тату-мастер в Новосибирске",
-  description: "RAMZES — тату-мастер в Новосибирске. Графика, реализм и акварель. Индивидуальные эскизы, запись на консультацию. Опыт с 2019 года.",
-  keywords: ["тату Новосибирск", "тату мастер Новосибирск", "RAMZES TATTOO", "графика тату", "реализм тату", "акварель тату"],
+  title: "RAMZES — Tattoo Artist | Новосибирск",
+  description: "Электронная визитка RAMZES. Портфолио, социальные сети, карты и онлайн-запись через Tattoo Manager.",
+  keywords: ["RAMZES", "тату Новосибирск", "тату мастер", "татуировка", "Tattoo Manager"],
+  applicationName: "RAMZES Digital Card",
   openGraph: {
-    title: "RAMZES TATTOO — тату-мастер в Новосибирске",
-    description: "Татуировки с характером. Индивидуальные проекты и авторские эскизы.",
+    title: "RAMZES — Tattoo Artist",
+    description: "Татуировки с характером. Портфолио, контакты и онлайн-запись.",
     locale: "ru_RU",
     type: "website"
   }
 };
 
+export const viewport: Viewport = {
+  themeColor: "#09090c",
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover"
+};
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="ru">
+      <head>
+        <Script src="https://telegram.org/js/telegram-web-app.js" strategy="beforeInteractive" />
+      </head>
       <body>{children}</body>
     </html>
   );
