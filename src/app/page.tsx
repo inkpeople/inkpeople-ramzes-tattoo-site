@@ -1,98 +1,146 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { ArrowUpRight, Menu, X, MapPin, ArrowDown, ChevronLeft, ChevronRight } from "lucide-react";
+import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
+import {
+  ArrowUpRight, CalendarCheck, Images, Instagram, Send, Users,
+  MapPin, MapPinned, MessageCircle, Sparkles, ExternalLink, Star
+} from "lucide-react";
 
-const VK = "https://vk.me/blacktattoo54";
-const TG = "https://t.me/ramzestattoo54";
-const MAX = "https://max.ru/u/f9LHodD0cOIQNAuaMQf1XDGOKm9TQ6jNOLhGt8kIIw5-ARlMFzqdvWeQa98";
+declare global {
+  interface Window {
+    Telegram?: {
+      WebApp?: {
+        ready: () => void;
+        expand: () => void;
+        setHeaderColor?: (color: string) => void;
+        setBackgroundColor?: (color: string) => void;
+      };
+    };
+  }
+}
 
-const styles = [
-  {n:"01",title:"Графика",desc:"Чёткая линия, контраст, выразительная композиция и внимание к деталям."},
-  {n:"02",title:"Реализм",desc:"Объём, светотень и детальная проработка образа на коже."},
-  {n:"03",title:"Акварель",desc:"Свободные цветовые переходы и ощущение живого движения."}
+const links = {
+  booking: "https://inkpeople.github.io/tattoo-manager-v2/?v=103",
+  vk: "https://vk.ru/tattoo.novosib",
+  vkMessage: "https://vk.me/blacktattoo54",
+  telegram: "https://t.me/ramzestattoo54",
+  instagram: "https://www.instagram.com/ramzestattooer/",
+  max: "https://max.ru/u/f9LHodD0cOIQNAuaMQf1XDGOKm9TQ6jNOLhGt8kIIw5-ARlMFzqdvWeQa98",
+  portfolio: "https://inkppl.com/user/ramzes",
+  yandex: "https://yandex.ru/maps/?text=Новосибирск%2C%20улица%20Спартака%2C%205Б",
+  twoGis: "https://2gis.ru/novosibirsk/search/Спартака%205Б"
+};
+
+const socials = [
+  { title: "ВКонтакте", detail: "Сообщество и новости", href: links.vk, icon: Users, tone: "vk" },
+  { title: "Telegram", detail: "Канал и связь", href: links.telegram, icon: Send, tone: "tg" },
+  { title: "Instagram", detail: "Фото и видео работ", href: links.instagram, icon: Instagram, tone: "ig" },
+  { title: "MAX", detail: "Написать мастеру", href: links.max, icon: MessageCircle, tone: "max" }
 ];
-const works = ["ГРАФИКА","РЕАЛИЗМ","ЧЁРНО-БЕЛАЯ РАБОТА","АВТОРСКИЙ ЭСКИЗ","ДЕТАЛИ И ЛИНИИ","ЦВЕТНАЯ ТАТУИРОВКА"];
+
+const rise = {
+  hidden: { opacity: 0, y: 22 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] } }
+};
 
 export default function Home() {
-  const [menuOpen,setMenuOpen] = useState(false);
-  const portfolioRef = useRef<HTMLDivElement>(null);
-  const scrollPortfolio = (direction: number) => {
-    const track = portfolioRef.current;
-    if (!track) return;
-    const card = track.querySelector<HTMLElement>(".portfolio-tile");
-    const distance = card ? card.getBoundingClientRect().width + 14 : track.clientWidth * 0.8;
-    track.scrollBy({ left: direction * distance, behavior: "smooth" });
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    const app = window.Telegram?.WebApp;
+    app?.ready();
+    app?.expand();
+    app?.setHeaderColor?.("#09090c");
+    app?.setBackgroundColor?.("#09090c");
+  }, []);
+
+  const copyAddress = async () => {
+    try {
+      await navigator.clipboard.writeText("Новосибирск, ул. Спартака, 5Б");
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      setCopied(false);
+    }
   };
-  const closeMenu = () => setMenuOpen(false);
+
   return (
-    <main>
-      <header className="site-header">
-        <div className="header-inner">
-          <a className="logo" href="#top" onClick={closeMenu}>RAMZES<span>.</span></a>
-          <nav className={menuOpen ? "nav nav-open" : "nav"}>
-            <a href="#styles" onClick={closeMenu}>Стили</a><a href="#works" onClick={closeMenu}>Работы</a><a href="#about" onClick={closeMenu}>О мастере</a><a href="#contact" onClick={closeMenu}>Контакты</a>
-          </nav>
-          <a className="header-cta" href={VK} target="_blank" rel="noreferrer">Записаться <ArrowUpRight size={14}/></a>
-          <button className="mobile-menu" aria-label="Открыть меню" onClick={()=>setMenuOpen(!menuOpen)}>{menuOpen?<X/>:<Menu/>}</button>
-        </div>
+    <main className="card-app">
+      <div className="ambient ambient-red" />
+      <div className="ambient ambient-purple" />
+      <header className="topbar">
+        <a className="wordmark" href="#home" aria-label="RAMZES">RAMZES<span>.</span></a>
+        <span className="topbar-tag"><i /> TATTOO ARTIST · NOVOSIBIRSK</span>
       </header>
 
-      <section className="hero" id="top">
-        <div className="hero-inner">
-          <div className="eyebrow">Тату-мастер · Новосибирск</div>
-          <h1>ТВОЯ ИДЕЯ.<span>ТВОЯ КОЖА.</span></h1>
-          <p className="hero-copy">Создаю татуировки, которые становятся частью твоей истории. Индивидуальный подход, авторские эскизы и внимание к каждой детали.</p>
-          <div className="hero-actions">
-            <a className="button" href={VK} target="_blank" rel="noreferrer">Обсудить идею <ArrowUpRight size={15}/></a>
-            <a className="button secondary" href="#works">Смотреть работы <ArrowDown size={15}/></a>
-          </div>
-          <div className="hero-bottom">
-            <div><strong>С 2019</strong>в профессии</div>
-            <div><strong>1000+</strong>клиентов</div>
-            <div><strong>3</strong>направления</div>
-          </div>
-          <div className="hero-stamp" aria-hidden="true">INK YOUR STORY</div>
-        </div>
+      <section className="hero-card" id="home">
+        <motion.div className="hero-content" initial="hidden" animate="visible" variants={rise}>
+          <div className="eyebrow"><Sparkles size={13} /> PERSONAL TATTOO EXPERIENCE</div>
+          <div className="monogram" aria-hidden="true">R<span>.</span></div>
+          <h1>ТВОЯ ИДЕЯ.<br /><span>ТВОЯ КОЖА.</span></h1>
+          <p className="hero-subtitle">Авторские татуировки и индивидуальные эскизы.</p>
+          <div className="hero-meta"><span>НОВОСИБИРСК</span><b /> <span>С 2019 ГОДА</span><b /> <span>1000+ КЛИЕНТОВ</span></div>
+          <motion.a className="primary-cta" href={links.booking} target="_blank" rel="noreferrer" whileHover={{ y: -3, scale: 1.015 }} whileTap={{ scale: .98 }}>
+            <CalendarCheck size={18} /> ЗАПИСАТЬСЯ ОНЛАЙН <ArrowUpRight size={17} />
+          </motion.a>
+          <p className="cta-note">Открыть запись через Tattoo Manager</p>
+        </motion.div>
+        <motion.div className="orbit orbit-one" animate={{ rotate: 360 }} transition={{ duration: 34, repeat: Infinity, ease: "linear" }} />
+        <motion.div className="orbit orbit-two" animate={{ rotate: -360 }} transition={{ duration: 48, repeat: Infinity, ease: "linear" }} />
+        <div className="hero-index">RMZ / 001</div>
       </section>
 
-      <section className="section styles" id="styles">
-        <div className="container">
-          <div className="section-head"><div><div className="kicker">Направления</div><h2>Найди свой<br/>стиль</h2></div><p className="section-intro">Не копирую чужие решения один в один. Обсуждаем идею, адаптируем референсы и создаём эскиз под тебя.</p></div>
-          <div className="style-grid">{styles.map(s=><article className="style-card" key={s.n}><span className="style-number">{s.n} / STYLE</span><h3>{s.title}</h3><p>{s.desc}</p></article>)}</div>
-        </div>
-      </section>
+      <motion.section className="section-block" initial="hidden" whileInView="visible" viewport={{ once: true, amount: .2 }} variants={rise}>
+        <div className="section-label"><span>01</span> МОИ РАБОТЫ</div>
+        <a className="feature-link" href={links.portfolio} target="_blank" rel="noreferrer">
+          <div className="feature-icon"><Images size={22} /></div>
+          <div className="feature-copy"><strong>Портфолио RAMZES</strong><small>Реальные работы, стили и проекты</small></div>
+          <ArrowUpRight size={19} />
+        </a>
+      </motion.section>
 
-      <section className="section" id="works">
-        <div className="container">
-          <div className="section-head"><div><div className="kicker">Портфолио</div><h2>Работы<br/>говорят сами</h2></div><p className="section-intro">Здесь будет собрана галерея реальных работ RAMZES. Никаких чужих фотографий и случайных картинок.</p></div>
-          <div className="portfolio-controls"><span>ЛИСТАЙ ПОРТФОЛИО</span><div><button type="button" aria-label="Предыдущие работы" onClick={()=>scrollPortfolio(-1)}><ChevronLeft size={20}/></button><button type="button" aria-label="Следующие работы" onClick={()=>scrollPortfolio(1)}><ChevronRight size={20}/></button></div></div><div className="portfolio-track" ref={portfolioRef}>{works.map((w,i)=><div className="portfolio-tile" key={w}><span>{String(i+1).padStart(2,"0")} / {w}<br/><br/>ФОТО РАБОТЫ ДОБАВИМ</span></div>)}</div>
-          <p className="portfolio-note">Пока это места под фотографии. После загрузки твоих работ заменю заглушки реальными снимками.</p>
+      <motion.section className="section-block" initial="hidden" whileInView="visible" viewport={{ once: true, amount: .2 }} variants={rise}>
+        <div className="section-label"><span>02</span> СОЦИАЛЬНЫЕ СЕТИ</div>
+        <div className="social-grid">
+          {socials.map((item, index) => {
+            const Icon = item.icon;
+            return (
+              <motion.a className={`social-card ${item.tone}`} href={item.href} target="_blank" rel="noreferrer" key={item.title} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * .07, duration: .45 }} whileTap={{ scale: .97 }}>
+                <span className="social-icon"><Icon size={20} /></span>
+                <span className="social-text"><strong>{item.title}</strong><small>{item.detail}</small></span>
+                <ArrowUpRight size={16} className="social-arrow" />
+              </motion.a>
+            );
+          })}
         </div>
-      </section>
+        <a className="secondary-link" href={links.vkMessage} target="_blank" rel="noreferrer"><MessageCircle size={16} /> Написать мастеру напрямую <ArrowUpRight size={15} /></a>
+      </motion.section>
 
-      <section className="section about" id="about">
-        <div className="container about-grid">
-          <div className="about-art" aria-label="Фирменная графика RAMZES"/>
-          <div className="about-copy"><div className="kicker">О мастере</div><h2>Привет,<br/>я RAMZES</h2><p>Я тату-мастер из Новосибирска. Работаю с 2019 года и помог более чем тысяче клиентов воплотить их идеи в татуировках.</p><p>Для меня важно не просто перенести картинку на кожу, а подобрать композицию, которая будет смотреться органично именно на тебе. Каждый проект начинаем с разговора и понимания твоей задумки.</p><div className="facts"><div><strong>2019</strong><span>Начало пути</span></div><div><strong>1000+</strong><span>Клиентов</span></div></div></div>
+      <motion.section className="section-block map-section" initial="hidden" whileInView="visible" viewport={{ once: true, amount: .2 }} variants={rise}>
+        <div className="section-label"><span>03</span> КАРТЫ И ОТЗЫВЫ</div>
+        <div className="map-address">
+          <div className="pin"><MapPin size={19} /></div>
+          <div><strong>Новосибирск, ул. Спартака, 5Б</strong><small>Приём по предварительной записи</small></div>
+          <button type="button" onClick={copyAddress} aria-label="Скопировать адрес">{copied ? "СКОПИРОВАНО" : "КОПИРОВАТЬ"}</button>
         </div>
-      </section>
-
-      <section className="section">
-        <div className="container">
-          <div className="section-head"><div><div className="kicker">Как всё проходит</div><h2>От идеи<br/>до тату</h2></div><p className="section-intro">Понятный процесс без лишней суеты — на каждом этапе ты понимаешь, что происходит.</p></div>
-          <div className="steps"><article className="step"><b>01 / ОБСУЖДЕНИЕ</b><h3>Рассказываешь идею</h3><p>Обсуждаем задумку, место, размер, стиль и референсы. Определяем направление проекта.</p></article><article className="step"><b>02 / ЭСКИЗ</b><h3>Создаём решение</h3><p>Подготавливаю индивидуальную композицию и согласовываю с тобой основные детали.</p></article><article className="step"><b>03 / СЕАНС</b><h3>Воплощаем задумку</h3><p>В назначенный день встречаемся в Новосибирске и превращаем идею в татуировку.</p></article></div>
+        <div className="map-grid">
+          <a className="map-button yandex" href={links.yandex} target="_blank" rel="noreferrer"><span className="map-brand">Я</span><span><strong>Яндекс Карты</strong><small>Адрес и маршрут</small></span><ExternalLink size={16} /></a>
+          <a className="map-button gis" href={links.twoGis} target="_blank" rel="noreferrer"><span className="map-brand">2ГИС</span><span><strong>2ГИС</strong><small>Адрес и маршрут</small></span><ExternalLink size={16} /></a>
         </div>
-      </section>
+        <p className="review-hint"><Star size={13} /> После открытия карточки места можно посмотреть отзывы и оставить свой.</p>
+      </motion.section>
 
-      <section className="section contact" id="contact">
-        <div className="container contact-grid">
-          <div className="contact-copy"><div className="kicker">Контакты и запись</div><h2>Есть идея?<br/>Давай обсудим.</h2><p>Напиши мне, расскажи, какую татуировку хочешь, и приложи референсы, если они есть. Вместе определим дальнейшие шаги.</p><div className="address"><strong><MapPin size={15} style={{display:"inline",verticalAlign:"middle",marginRight:7}}/>Новосибирск</strong>ул. Спартака, 5Б<br/>Приём по предварительной записи</div></div>
-          <div className="contact-card"><h3>Выбери удобный способ связи</h3><a className="contact-link" href={VK} target="_blank" rel="noreferrer"><span>ВКонтакте · запись и вопросы</span><span><ArrowUpRight size={17}/></span></a><a className="contact-link" href={TG} target="_blank" rel="noreferrer"><span>Telegram · написать мастеру</span><span><ArrowUpRight size={17}/></span></a><a className="contact-link" href={MAX} target="_blank" rel="noreferrer"><span>MAX · написать мастеру</span><span><ArrowUpRight size={17}/></span></a><a className="contact-link" href="https://yandex.ru/maps/?text=Новосибирск%2C%20улица%20Спартака%2C%205Б" target="_blank" rel="noreferrer"><span>Открыть адрес на карте</span><span><ArrowUpRight size={17}/></span></a></div>
-        </div>
-      </section>
+      <motion.section className="booking-strip" initial="hidden" whileInView="visible" viewport={{ once: true, amount: .25 }} variants={rise}>
+        <div><span className="section-label"><span>04</span> СЛЕДУЮЩИЙ ШАГ</span><h2>Готов воплотить<br />свою идею?</h2><p>Выбери удобное время и оставь заявку онлайн.</p></div>
+        <a href={links.booking} target="_blank" rel="noreferrer" className="bottom-cta">ПЕРЕЙТИ К ЗАПИСИ <ArrowUpRight size={17} /></a>
+      </motion.section>
 
-      <footer className="footer"><div className="footer-inner"><span>© {new Date().getFullYear()} RAMZES TATTOO</span><span>ТАТУ-МАСТЕР · НОВОСИБИРСК</span></div></footer>
+      <footer className="app-footer">
+        <a className="wordmark" href="#home">RAMZES<span>.</span></a>
+        <span>© {new Date().getFullYear()} · TATTOO ARTIST</span>
+        <span>НОВОСИБИРСК</span>
+      </footer>
     </main>
   );
 }
