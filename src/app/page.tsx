@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import {
   ArrowUpRight, CalendarCheck, Images, Instagram, Send, Users,
-  MapPin, MapPinned, MessageCircle, Sparkles, ExternalLink, Star
+  MapPin, MessageCircle, Sparkles, ExternalLink, Star
 } from "lucide-react";
 
 declare global {
@@ -21,22 +21,20 @@ declare global {
 }
 
 const links = {
-  booking: "https://inkpeople.github.io/tattoo-manager-v2/?v=103",
-  vk: "https://vk.ru/tattoo.novosib",
+  booking: "https://t.me/TattooManagerAppBot",
+  vk: "https://vk.ru/blacktattoo54",
   vkMessage: "https://vk.me/blacktattoo54",
-  telegram: "https://t.me/ramzestattoo54",
-  instagram: "https://www.instagram.com/ramzestattooer/",
-  max: "https://max.ru/u/f9LHodD0cOIQNAuaMQf1XDGOKm9TQ6jNOLhGt8kIIw5-ARlMFzqdvWeQa98",
-  portfolio: "https://inkppl.com/user/ramzes",
-  yandex: "https://yandex.ru/maps/?text=Новосибирск%2C%20улица%20Спартака%2C%205Б",
-  twoGis: "https://2gis.ru/novosibirsk/search/Спартака%205Б"
+  telegram: "https://t.me/Ramzestattooer",
+  instagram: "https://www.instagram.com/ramzestattooer?cnvx=b3JjcW94dXFqMmhs",
+  portfolio: "https://vk.ru/album-165526060_310733245",
+  yandex: "https://yandex.ru/maps/org/ramzes/132099718929?si=wx520cwexz0c6b226x3pwj5fv8",
+  twoGis: "https://2gis.ru/novosibirsk/geo/70000001100325313?inv_by=01ba9cdd87aa49a1a81860a01aa8c325&inv_ts=1797735722"
 };
 
 const socials = [
   { title: "ВКонтакте", detail: "Сообщество и новости", href: links.vk, icon: Users, tone: "vk" },
   { title: "Telegram", detail: "Канал и связь", href: links.telegram, icon: Send, tone: "tg" },
-  { title: "Instagram", detail: "Фото и видео работ", href: links.instagram, icon: Instagram, tone: "ig" },
-  { title: "MAX", detail: "Написать мастеру", href: links.max, icon: MessageCircle, tone: "max" }
+  { title: "Instagram", detail: "Фото и видео работ", href: links.instagram, icon: Instagram, tone: "ig" }
 ];
 
 const rise = {
@@ -84,7 +82,7 @@ export default function Home() {
           <motion.a className="primary-cta" href={links.booking} target="_blank" rel="noreferrer" whileHover={{ y: -3, scale: 1.015 }} whileTap={{ scale: .98 }}>
             <CalendarCheck size={18} /> ЗАПИСАТЬСЯ ОНЛАЙН <ArrowUpRight size={17} />
           </motion.a>
-          <p className="cta-note">Открыть запись через Tattoo Manager</p>
+          <p className="cta-note">Открыть Telegram-бот Tattoo Manager</p>
         </motion.div>
         <motion.div className="orbit orbit-one" animate={{ rotate: 360 }} transition={{ duration: 34, repeat: Infinity, ease: "linear" }} />
         <motion.div className="orbit orbit-two" animate={{ rotate: -360 }} transition={{ duration: 48, repeat: Infinity, ease: "linear" }} />
@@ -95,7 +93,7 @@ export default function Home() {
         <div className="section-label"><span>01</span> МОИ РАБОТЫ</div>
         <a className="feature-link" href={links.portfolio} target="_blank" rel="noreferrer">
           <div className="feature-icon"><Images size={22} /></div>
-          <div className="feature-copy"><strong>Портфолио RAMZES</strong><small>Реальные работы, стили и проекты</small></div>
+          <div className="feature-copy"><strong>Портфолио RAMZES</strong><small>Работы, стили и готовые проекты ВКонтакте</small></div>
           <ArrowUpRight size={19} />
         </a>
       </motion.section>
@@ -121,14 +119,14 @@ export default function Home() {
         <div className="section-label"><span>03</span> КАРТЫ И ОТЗЫВЫ</div>
         <div className="map-address">
           <div className="pin"><MapPin size={19} /></div>
-          <div><strong>Новосибирск, ул. Спартака, 5Б</strong><small>Приём по предварительной записи</small></div>
+          <div><strong>RAMZES · ул. Спартака, 5Б</strong><small>Новосибирск · Приём по записи</small></div>
           <button type="button" onClick={copyAddress} aria-label="Скопировать адрес">{copied ? "СКОПИРОВАНО" : "КОПИРОВАТЬ"}</button>
         </div>
         <div className="map-grid">
-          <a className="map-button yandex" href={links.yandex} target="_blank" rel="noreferrer"><span className="map-brand">Я</span><span><strong>Яндекс Карты</strong><small>Адрес и маршрут</small></span><ExternalLink size={16} /></a>
-          <a className="map-button gis" href={links.twoGis} target="_blank" rel="noreferrer"><span className="map-brand">2ГИС</span><span><strong>2ГИС</strong><small>Адрес и маршрут</small></span><ExternalLink size={16} /></a>
+          <a className="map-button yandex" href={links.yandex} target="_blank" rel="noreferrer"><span className="map-brand">Я</span><span><strong>Яндекс Карты</strong><small>Карточка, маршрут и отзывы</small></span><ExternalLink size={16} /></a>
+          <a className="map-button gis" href={links.twoGis} target="_blank" rel="noreferrer"><span className="map-brand">2ГИС</span><span><strong>2ГИС</strong><small>Карточка, маршрут и отзывы</small></span><ExternalLink size={16} /></a>
         </div>
-        <p className="review-hint"><Star size={13} /> После открытия карточки места можно посмотреть отзывы и оставить свой.</p>
+        <p className="review-hint"><Star size={13} /> Открой карточку RAMZES на карте, чтобы посмотреть отзывы или оставить свой.</p>
       </motion.section>
 
       <motion.section className="booking-strip" initial="hidden" whileInView="visible" viewport={{ once: true, amount: .25 }} variants={rise}>
