@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import {
   ArrowUpRight, CalendarCheck, Images, Instagram, Send, Users,
-  MapPin, MessageCircle, Sparkles, ExternalLink, Star
+  MapPin, MessageCircle, Sparkles, ExternalLink, Star, Phone
 } from "lucide-react";
 
 declare global {
@@ -22,6 +22,7 @@ declare global {
 
 const links = {
   booking: "https://t.me/TattooManagerAppBot",
+  phone: "tel:+79963815003",
   vk: "https://vk.ru/blacktattoo54",
   vkMessage: "https://vk.me/blacktattoo54",
   telegram: "https://t.me/Ramzestattooer",
@@ -113,6 +114,7 @@ export default function Home() {
           })}
         </div>
         <a className="secondary-link" href={links.vkMessage} target="_blank" rel="noreferrer"><MessageCircle size={16} /> Написать мастеру напрямую <ArrowUpRight size={15} /></a>
+        <a className="secondary-link" href={links.phone}><Phone size={16} /> Позвонить: 8 996 381-50-03 <ArrowUpRight size={15} /></a>
       </motion.section>
 
       <motion.section className="section-block map-section" initial="hidden" whileInView="visible" viewport={{ once: true, amount: .2 }} variants={rise}>
