@@ -76,7 +76,7 @@ export default function Home() {
       <section className="hero-card" id="home">
         <motion.div className="hero-content" initial="hidden" animate="visible" variants={rise}>
           <div className="eyebrow"><Sparkles size={13} /> PERSONAL TATTOO EXPERIENCE</div>
-          <div className="monogram" aria-hidden="true">R<span>.</span></div>
+          <div className="monogram" aria-label="Логотип RAMZES"><img className="monogram-logo" src="/ramzes-logo.svg" alt="Логотип RAMZES" /></div>
           <h1>ТВОЯ ИДЕЯ.<br /><span>ТВОЯ КОЖА.</span></h1>
           <p className="hero-subtitle">Авторские татуировки и индивидуальные эскизы.</p>
           <div className="hero-meta"><span>НОВОСИБИРСК</span><b /> <span>С 2019 ГОДА</span><b /> <span>1000+ КЛИЕНТОВ</span></div>
