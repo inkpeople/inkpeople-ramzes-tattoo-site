@@ -75,15 +75,15 @@ export default function Home() {
 
       <section className="hero-card" id="home">
         <motion.div className="hero-content" initial="hidden" animate="visible" variants={rise}>
-          <div className="eyebrow"><Sparkles size={13} /> PERSONAL TATTOO EXPERIENCE</div>
+          <div className="eyebrow"><Sparkles size={13} /> НЕ ПРОСТО ТАТУИРОВКА. ТВОЯ ИСТОРИЯ.</div>
           <div className="monogram" aria-label="Логотип RAMZES"><img className="monogram-logo" src="/ramzes-logo.svg" alt="Логотип RAMZES" /></div>
-          <h1>ТВОЯ ИДЕЯ.<br /><span>ТВОЯ КОЖА.</span></h1>
-          <p className="hero-subtitle">Авторские татуировки и индивидуальные эскизы.</p>
+          <h1>НЕ КОПИРУЙ.<br /><span>СОЗДАЙ СВОЁ.</span></h1>
+          <p className="hero-subtitle">Татуировка — это больше, чем рисунок. Это твой характер, твоя история и то, что останется с тобой. Создадим эскиз, которого нет больше ни у кого.</p>
           <div className="hero-meta"><span>НОВОСИБИРСК</span><b /> <span>С 2019 ГОДА</span><b /> <span>1000+ КЛИЕНТОВ</span></div>
           <motion.a className="primary-cta" href={links.booking} target="_blank" rel="noreferrer" whileHover={{ y: -3, scale: 1.015 }} whileTap={{ scale: .98 }}>
             <CalendarCheck size={18} /> ЗАПИСАТЬСЯ ОНЛАЙН <ArrowUpRight size={17} />
           </motion.a>
-          <p className="cta-note">Открыть Telegram-бот Tattoo Manager</p>
+          <p className="cta-note">Твоя идея заслуживает воплощения. Начни с записи.</p>
         </motion.div>
         <motion.div className="orbit orbit-one" animate={{ rotate: 360 }} transition={{ duration: 34, repeat: Infinity, ease: "linear" }} />
         <motion.div className="orbit orbit-two" animate={{ rotate: -360 }} transition={{ duration: 48, repeat: Infinity, ease: "linear" }} />
@@ -91,16 +91,16 @@ export default function Home() {
       </section>
 
       <motion.section className="section-block" initial="hidden" whileInView="visible" viewport={{ once: true, amount: .2 }} variants={rise}>
-        <div className="section-label"><span>01</span> МОИ РАБОТЫ</div>
+        <div className="section-label"><span>01</span> НЕ СЛОВА — РЕАЛЬНЫЕ РАБОТЫ</div>
         <a className="feature-link" href={links.portfolio} target="_blank" rel="noreferrer">
           <div className="feature-icon"><Images size={22} /></div>
-          <div className="feature-copy"><strong>Портфолио RAMZES</strong><small>Работы, стили и готовые проекты ВКонтакте</small></div>
+          <div className="feature-copy"><strong>Портфолио RAMZES</strong><small>Посмотри, как идеи превращаются в татуировки на коже</small></div>
           <ArrowUpRight size={19} />
         </a>
       </motion.section>
 
       <motion.section className="section-block" initial="hidden" whileInView="visible" viewport={{ once: true, amount: .2 }} variants={rise}>
-        <div className="section-label"><span>02</span> СОЦИАЛЬНЫЕ СЕТИ</div>
+        <div className="section-label"><span>02</span> БУДЬ БЛИЖЕ К RAMZES</div>
         <div className="social-grid">
           {socials.map((item, index) => {
             const Icon = item.icon;
@@ -118,7 +118,7 @@ export default function Home() {
       </motion.section>
 
       <motion.section className="section-block map-section" initial="hidden" whileInView="visible" viewport={{ once: true, amount: .2 }} variants={rise}>
-        <div className="section-label"><span>03</span> КАРТЫ И ОТЗЫВЫ</div>
+        <div className="section-label"><span>03</span> ВАЖНО ДОВЕРЯТЬ ТОМУ, КТО ОСТАНЕТСЯ С ТОБОЙ</div>
         <div className="map-address">
           <div className="pin"><MapPin size={19} /></div>
           <div><strong>RAMZES · ул. Спартака, 5Б</strong><small>Новосибирск · Приём по записи</small></div>
@@ -132,8 +132,8 @@ export default function Home() {
       </motion.section>
 
       <motion.section className="booking-strip" initial="hidden" whileInView="visible" viewport={{ once: true, amount: .25 }} variants={rise}>
-        <div><span className="section-label"><span>04</span> СЛЕДУЮЩИЙ ШАГ</span><h2>Готов воплотить<br />свою идею?</h2><p>Выбери удобное время и оставь заявку онлайн.</p></div>
-        <a href={links.booking} target="_blank" rel="noreferrer" className="bottom-cta">ПЕРЕЙТИ К ЗАПИСИ <ArrowUpRight size={17} /></a>
+        <div><span className="section-label"><span>04</span> ХВАТИТ ОТКЛАДЫВАТЬ СВОЮ ИДЕЮ</span><h2>Представь её<br />на своей коже.</h2><p>Расскажи, что хочешь выразить. Вместе превратим задумку в индивидуальный эскиз и подберём время.</p></div>
+        <a href={links.booking} target="_blank" rel="noreferrer" className="bottom-cta">ХОЧУ СВОЮ ТАТУИРОВКУ <ArrowUpRight size={17} /></a>
       </motion.section>
 
       <footer className="app-footer">
