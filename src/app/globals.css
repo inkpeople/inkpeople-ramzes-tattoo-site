@@ -113,3 +113,20 @@ button{font:inherit}
 .social-card.rutube .social-icon{color:#ff8a55;background:#e76a351c}
 
 .social-card.inkppl .social-icon{color:#d7b6ff;background:#9b5de51c}
+
+
+/* Phone contact chooser */
+.phone-trigger{width:100%;cursor:pointer;color:#f5f2f1}
+.phone-trigger span{font-size:8px;letter-spacing:.12em;color:#e47a8c}
+.contact-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:10px}
+.contact-option{display:flex;align-items:center;gap:10px;min-width:0;padding:14px 12px;background:#111115;border:1px solid #ffffff20;border-radius:3px;transition:.2s}
+.contact-option:hover{transform:translateY(-2px);border-color:#ffffff55}
+.contact-option>svg:first-child{flex:none;color:#b8aebd}
+.contact-option>span{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1}
+.contact-option strong{font-size:11px}
+.contact-option small{font-size:8px;line-height:1.35;color:#a49daa}
+.contact-option>svg:last-child{flex:none;color:#8e8794}
+.contact-option.whatsapp>svg:first-child{color:#55d889}
+.contact-option.max>svg:first-child{color:#8e9fff}
+.contact-option.call>svg:first-child{color:#ed6377}
+@media(max-width:600px){.contact-options{grid-template-columns:1fr}.contact-option{padding:13px 14px}.contact-option small{font-size:9px}}
