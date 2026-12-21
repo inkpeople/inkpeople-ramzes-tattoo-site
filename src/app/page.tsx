@@ -51,6 +51,7 @@ const rise = {
 
 export default function Home() {
   const [copied, setCopied] = useState(false);
+  const [contactOpen, setContactOpen] = useState(false);
 
   useEffect(() => {
     const app = window.Telegram?.WebApp;
@@ -120,7 +121,12 @@ export default function Home() {
           })}
         </div>
         <a className="secondary-link" href={links.vkMessage} target="_blank" rel="noreferrer"><MessageCircle size={16} /> Написать мастеру напрямую <ArrowUpRight size={15} /></a>
-        <a className="secondary-link" href={links.phone}><Phone size={16} /> Позвонить: 8 996 381-50-03 <ArrowUpRight size={15} /></a>
+        <button className="secondary-link phone-trigger" type="button" aria-expanded={contactOpen} onClick={() => setContactOpen((open) => !open)}><Phone size={16} /> 8 996 381-50-03 <span>{contactOpen ? "ЗАКРЫТЬ" : "ВЫБРАТЬ СПОСОБ СВЯЗИ"}</span></button>
+        {contactOpen && <div className="contact-options">
+          <a className="contact-option whatsapp" href="https://wa.me/79963815003" target="_blank" rel="noreferrer"><MessageCircle size={19} /><span><strong>WhatsApp</strong><small>Открыть чат по номеру</small></span><ArrowUpRight size={16} /></a>
+          <a className="contact-option max" href="https://max.ru/" target="_blank" rel="noreferrer"><MessageCircle size={19} /><span><strong>MAX</strong><small>Открыть MAX и найти по номеру</small></span><ArrowUpRight size={16} /></a>
+          <a className="contact-option call" href={links.phone}><Phone size={19} /><span><strong>Позвонить</strong><small>Набрать 8 996 381-50-03</small></span><ArrowUpRight size={16} /></a>
+        </div>}
       </motion.section>
 
       <motion.section className="section-block map-section" initial="hidden" whileInView="visible" viewport={{ once: true, amount: .2 }} variants={rise}>
