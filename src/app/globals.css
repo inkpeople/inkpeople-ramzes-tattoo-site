@@ -107,3 +107,7 @@ button{font:inherit}
 .hero-content>.hero-subtitle{width:100%;max-width:520px;text-align:center;margin-left:auto;margin-right:auto}
 .hero-content>.primary-cta{margin-left:auto;margin-right:auto}
 .hero-content>.cta-note{width:100%;text-align:center;margin-left:0;margin-right:0}
+
+
+.social-card.youtube .social-icon{color:#ff6666;background:#e52b3c1c}
+.social-card.rutube .social-icon{color:#ff8a55;background:#e76a351c}
