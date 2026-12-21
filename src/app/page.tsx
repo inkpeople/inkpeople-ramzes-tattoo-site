@@ -97,13 +97,18 @@ export default function Home() {
         <div className="hero-index">RMZ / 001</div>
       </section>
 
-      <motion.section className="section-block" initial="hidden" whileInView="visible" viewport={{ once: true, amount: .2 }} variants={rise}>
-        <div className="section-label"><span>01</span> НЕ СЛОВА — РЕАЛЬНЫЕ РАБОТЫ</div>
-        <a className="feature-link" href={links.portfolio} target="_blank" rel="noreferrer">
-          <div className="feature-icon"><Images size={22} /></div>
-          <div className="feature-copy"><strong>Портфолио RAMZES</strong><small>Посмотри, как идеи превращаются в татуировки на коже</small></div>
-          <ArrowUpRight size={19} />
+      <motion.section className="section-block portfolio-section" initial="hidden" whileInView="visible" viewport={{ once: true, amount: .2 }} variants={rise}>
+        <div className="section-label"><span>01</span> ПОРТФОЛИО</div>
+        <a className="feature-link portfolio-feature" href={links.portfolio} target="_blank" rel="noreferrer" aria-label="Открыть настоящее портфолио RAMZES во ВКонтакте">
+          <div className="portfolio-mark"><Images size={28} /></div>
+          <div className="feature-copy">
+            <strong>РЕАЛЬНЫЕ РАБОТЫ. БЕЗ ФИЛЬТРОВ.</strong>
+            <small>Более 1000 клиентов · Индивидуальные проекты · Новосибирск</small>
+            <span className="portfolio-action">СМОТРЕТЬ ВСЕ РАБОТЫ <ArrowUpRight size={16} /></span>
+          </div>
+          <span className="portfolio-index">RAMZES / WORKS</span>
         </a>
+        <p className="portfolio-note">Только настоящие татуировки и проекты мастера — без случайных изображений.</p>
       </motion.section>
 
       <motion.section className="section-block" initial="hidden" whileInView="visible" viewport={{ once: true, amount: .2 }} variants={rise}>
@@ -124,7 +129,7 @@ export default function Home() {
         <button className="secondary-link phone-trigger" type="button" aria-expanded={contactOpen} onClick={() => setContactOpen((open) => !open)}><Phone size={16} /> 8 996 381-50-03 <span>{contactOpen ? "ЗАКРЫТЬ" : "ВЫБРАТЬ СПОСОБ СВЯЗИ"}</span></button>
         {contactOpen && <div className="contact-options">
           <a className="contact-option whatsapp" href="https://wa.me/79963815003" target="_blank" rel="noreferrer"><MessageCircle size={19} /><span><strong>WhatsApp</strong><small>Открыть чат по номеру</small></span><ArrowUpRight size={16} /></a>
-          <a className="contact-option max" href="https://max.ru/u/f9LHodD0cOICrPG837Obsw6wXHxQW8Vdh0u5bN2g3r-OAcDL2QsWLpvDNo4" target="_blank" rel="noreferrer"><MessageCircle size={19} /><span><strong>MAX</strong><small>Открыть MAX и найти по номеру</small></span><ArrowUpRight size={16} /></a>
+          <a className="contact-option max" href="https://max.ru/u/f9LHodD0cOICrPG837Obsw6wXHxQW8Vdh0u5bN2g3r-OAcDL2QsWLpvDNo4" target="_blank" rel="noreferrer"><MessageCircle size={19} /><span><strong>MAX</strong><small>Открыть профиль RAMZES</small></span><ArrowUpRight size={16} /></a>
           <a className="contact-option call" href={links.phone}><Phone size={19} /><span><strong>Позвонить</strong><small>Набрать 8 996 381-50-03</small></span><ArrowUpRight size={16} /></a>
         </div>}
       </motion.section>
