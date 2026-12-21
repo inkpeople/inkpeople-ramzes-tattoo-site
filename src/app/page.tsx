@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import {
-  ArrowUpRight, CalendarCheck, Images, Instagram, Send, Users,
+  ArrowUpRight, CalendarCheck, Images, Instagram, Send, Users, Youtube, Play,
   MapPin, MessageCircle, Sparkles, ExternalLink, Star, Phone
 } from "lucide-react";
 
@@ -27,6 +27,8 @@ const links = {
   vkMessage: "https://vk.me/blacktattoo54",
   telegram: "https://t.me/Ramzestattooer",
   instagram: "https://www.instagram.com/ramzestattooer?cnvx=b3JjcW94dXFqMmhs",
+  youtube: "https://youtube.com/@ramzestattoo?si=2qPgCLezt7NOlhiJ",
+  rutube: "https://rutube.ru/channel/18499899/",
   portfolio: "https://vk.ru/album-165526060_310733245",
   yandex: "https://yandex.ru/maps/org/ramzes/132099718929?si=wx520cwexz0c6b226x3pwj5fv8",
   twoGis: "https://2gis.ru/novosibirsk/geo/70000001100325313?inv_by=01ba9cdd87aa49a1a81860a01aa8c325&inv_ts=1797735722"
@@ -35,7 +37,9 @@ const links = {
 const socials = [
   { title: "ВКонтакте", detail: "Сообщество и новости", href: links.vk, icon: Users, tone: "vk" },
   { title: "Telegram", detail: "Канал и связь", href: links.telegram, icon: Send, tone: "tg" },
-  { title: "Instagram", detail: "Фото и видео работ", href: links.instagram, icon: Instagram, tone: "ig" }
+  { title: "Instagram", detail: "Фото и видео работ", href: links.instagram, icon: Instagram, tone: "ig" },
+  { title: "YouTube", detail: "Видео и тату-процесс", href: links.youtube, icon: Youtube, tone: "youtube" },
+  { title: "RUTUBE", detail: "Видео и публикации", href: links.rutube, icon: Play, tone: "rutube" }
 ];
 
 const rise = {
