@@ -99,16 +99,13 @@ export default function Home() {
 
       <motion.section className="section-block portfolio-section" initial="hidden" whileInView="visible" viewport={{ once: true, amount: .2 }} variants={rise}>
         <div className="section-label"><span>01</span> ПОРТФОЛИО</div>
-        <a className="feature-link portfolio-feature" href={links.portfolio} target="_blank" rel="noreferrer" aria-label="Открыть настоящее портфолио RAMZES во ВКонтакте">
-          <div className="portfolio-mark"><Images size={28} /></div>
-          <div className="feature-copy">
-            <strong>РЕАЛЬНЫЕ РАБОТЫ. БЕЗ ФИЛЬТРОВ.</strong>
-            <small>Более 1000 клиентов · Индивидуальные проекты · Новосибирск</small>
-            <span className="portfolio-action">СМОТРЕТЬ ВСЕ РАБОТЫ <ArrowUpRight size={16} /></span>
-          </div>
-          <span className="portfolio-index">RAMZES / WORKS</span>
+        <p className="portfolio-intro">Хочешь увидеть мои работы?</p>
+        <a className="portfolio-button" href={links.portfolio} target="_blank" rel="noreferrer">
+          <Images size={21} />
+          <span>СМОТРЕТЬ ПОРТФОЛИО</span>
+          <ArrowUpRight size={20} />
         </a>
-        <p className="portfolio-note">Только настоящие татуировки и проекты мастера — без случайных изображений.</p>
+        <p className="portfolio-note">Реальные татуировки и индивидуальные проекты RAMZES — в альбоме VK.</p>
       </motion.section>
 
       <motion.section className="section-block" initial="hidden" whileInView="visible" viewport={{ once: true, amount: .2 }} variants={rise}>
