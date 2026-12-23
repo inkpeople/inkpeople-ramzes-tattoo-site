@@ -145,6 +145,22 @@ export default function Home() {
         <p className="review-hint"><Star size={13} /> Открой карточку RAMZES на карте, чтобы посмотреть отзывы или оставить свой.</p>
       </motion.section>
 
+      <motion.section className="section-block executor-section" initial="hidden" whileInView="visible" viewport={{ once: true, amount: .2 }} variants={rise}>
+        <div className="section-label"><span>05</span> ИНФОРМАЦИЯ ОБ ИСПОЛНИТЕЛЕ</div>
+        <div className="executor-card">
+          <div className="executor-heading">
+            <strong>Долженко Роман Юрьевич</strong>
+            <span>Тату-мастер RAMZES · Самозанятый (НПД)</span>
+          </div>
+          <div className="executor-details">
+            <div><small>АДРЕС ОКАЗАНИЯ УСЛУГ</small><span>г. Новосибирск, ул. Спартака, 5Б</span></div>
+            <div><small>ГРАФИК РАБОТЫ</small><span>Ежедневно, 7 дней в неделю · 11:00–21:00</span></div>
+            <div><small>ТЕЛЕФОН</small><a href={links.phone}>8 996 381-50-03</a></div>
+            <div><small>ЭЛЕКТРОННАЯ ПОЧТА</small><a href="mailto:Necrofans89@gmail.com">Necrofans89@gmail.com</a></div>
+          </div>
+        </div>
+      </motion.section>
+
       <motion.section className="booking-strip" initial="hidden" whileInView="visible" viewport={{ once: true, amount: .25 }} variants={rise}>
         <div><span className="section-label"><span>04</span> ХВАТИТ ОТКЛАДЫВАТЬ СВОЮ ИДЕЮ</span><h2>Представь её<br />на своей коже.</h2><p>Расскажи, что хочешь выразить. Вместе превратим задумку в индивидуальный эскиз и подберём время.</p></div>
         <a href={links.booking} target="_blank" rel="noreferrer" className="bottom-cta">ХОЧУ СВОЮ ТАТУИРОВКУ <ArrowUpRight size={17} /></a>
