@@ -154,7 +154,7 @@ export default function Home() {
           </div>
           <div className="executor-details">
             <div><small>АДРЕС ОКАЗАНИЯ УСЛУГ</small><span>г. Новосибирск, ул. Спартака, 5Б</span></div>
-            <div><small>ГРАФИК РАБОТЫ</small><span>Ежедневно, 7 дней в неделю · 11:00–21:00</span></div>
+            <div><small>ГРАФИК РАБОТЫ</small><span>Ежедневно · 11:00–21:00</span></div>
             <div><small>ТЕЛЕФОН</small><a href={links.phone}>8 996 381-50-03</a></div>
             <div><small>ЭЛЕКТРОННАЯ ПОЧТА</small><a href="mailto:Necrofans89@gmail.com">Necrofans89@gmail.com</a></div>
           </div>
