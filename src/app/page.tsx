@@ -77,7 +77,7 @@ export default function Home() {
       <div className="ambient ambient-purple" />
       <header className="topbar">
         <a className="wordmark" href="#home" aria-label="RAMZES">RAMZES<span>.</span></a>
-        <span className="topbar-tag"><i /> TATTOO ARTIST · NOVOSIBIRSK</span>
+        <span className="topbar-tag"><i /> ТАТУ-МАСТЕР · НОВОСИБИРСК</span>
       </header>
 
       <section className="hero-card" id="home">
@@ -152,7 +152,7 @@ export default function Home() {
 
       <footer className="app-footer">
         <a className="wordmark" href="#home">RAMZES<span>.</span></a>
-        <span>© {new Date().getFullYear()} · TATTOO ARTIST</span>
+        <span>© {new Date().getFullYear()} · ТАТУ-МАСТЕР</span>
         <span>НОВОСИБИРСК</span>
       </footer>
     </main>
