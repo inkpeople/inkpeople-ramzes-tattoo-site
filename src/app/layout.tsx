@@ -3,13 +3,13 @@ import Script from "next/script";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "RAMZES — Tattoo Artist | Новосибирск",
+  title: "RAMZES — тату-мастер | Новосибирск",
   description: "Электронная визитка RAMZES. Портфолио, социальные сети, карты и онлайн-запись через Tattoo Manager.",
-  keywords: ["RAMZES", "тату Новосибирск", "тату мастер", "татуировка", "Tattoo Manager"],
-  applicationName: "RAMZES Digital Card",
+  keywords: ["RAMZES", "тату Новосибирск", "тату мастер", "татуировка", "онлайн-запись"],
+  applicationName: "RAMZES — электронная визитка",
   openGraph: {
-    title: "RAMZES — Tattoo Artist",
-    description: "Татуировки с характером. Портфолио, контакты и онлайн-запись.",
+    title: "RAMZES — тату-мастер",
+    description: "Авторские татуировки с характером. Портфолио, контакты и онлайн-запись в Новосибирске.",
     locale: "ru_RU",
     type: "website"
   }
