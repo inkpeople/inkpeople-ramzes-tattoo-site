@@ -159,3 +159,13 @@ button{font:inherit}
   .portfolio-action{font-size:8px;padding:11px 12px}
   .portfolio-index{right:12px;bottom:9px;font-size:6px}
 }
+
+
+/* Clear, unmistakable portfolio CTA */
+.portfolio-intro{margin:0 0 14px;color:#b9b2bc;font-size:13px}
+.portfolio-button{width:100%;min-height:76px;display:flex;align-items:center;justify-content:center;gap:14px;padding:18px 22px;background:#e32b49;border:1px solid #ff718650;border-radius:3px;color:#fff;font-size:clamp(13px,2.4vw,17px);font-weight:950;letter-spacing:.13em;box-shadow:0 12px 32px #bd183b30,inset 0 1px #ffffff30;transition:transform .2s,background .2s,box-shadow .2s}
+.portfolio-button:hover{transform:translateY(-3px);background:#f03957;box-shadow:0 16px 42px #bd183b50}
+.portfolio-button svg{flex:none}
+.portfolio-button svg:last-child{margin-left:auto}
+.portfolio-note{margin:12px 2px 0;color:#9a949e;font-size:9px;letter-spacing:.04em}
+@media(max-width:600px){.portfolio-button{min-height:66px;padding:16px;font-size:12px;gap:11px}.portfolio-button svg{width:18px;height:18px}}
