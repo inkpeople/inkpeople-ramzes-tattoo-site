@@ -169,3 +169,64 @@ button{font:inherit}
 .portfolio-button svg:last-child{margin-left:auto}
 .portfolio-note{margin:12px 2px 0;color:#9a949e;font-size:9px;letter-spacing:.04em}
 @media(max-width:600px){.portfolio-button{min-height:66px;padding:16px;font-size:12px;gap:11px}.portfolio-button svg{width:18px;height:18px}}
+
+
+/* Tablet and desktop layout refinement */
+@media (min-width: 601px) and (max-width: 900px) {
+  .card-app{max-width:100%;padding-left:clamp(28px,5vw,52px);padding-right:clamp(28px,5vw,52px)}
+  .topbar{height:82px}
+  .hero-card{min-height:650px;padding:72px 5% 68px}
+  .hero-content{max-width:700px}
+  .monogram{width:170px;height:170px;margin:22px auto 25px}
+  .hero-card h1{font-size:clamp(68px,9vw,88px)}
+  .hero-subtitle{max-width:560px;font-size:15px}
+  .section-block{padding-top:46px;padding-bottom:46px}
+  .social-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+  .social-card{min-height:150px;padding:18px 12px}
+  .contact-options{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .map-grid{gap:14px}
+  .map-button{min-height:145px}
+  .booking-strip{gap:36px;padding:56px 0}
+}
+@media (min-width: 901px) {
+  .card-app{max-width:1180px;padding-left:clamp(54px,7vw,100px);padding-right:clamp(54px,7vw,100px)}
+  .topbar{height:88px}
+  .hero-card{min-height:720px;padding:86px 4% 82px}
+  .hero-content{max-width:790px}
+  .eyebrow{font-size:10px;letter-spacing:.27em}
+  .monogram{width:190px;height:190px;margin:25px auto 28px}
+  .hero-card h1{font-size:clamp(86px,8.2vw,112px)}
+  .hero-subtitle{max-width:650px;font-size:16px;line-height:1.75}
+  .hero-meta{font-size:9px;gap:17px}
+  .primary-cta{min-height:64px;width:390px;font-size:12px}
+  .section-block{padding-top:58px;padding-bottom:58px}
+  .section-label{font-size:10px;margin-bottom:25px}
+  .portfolio-intro{font-size:15px;margin-bottom:17px}
+  .portfolio-button{min-height:86px;font-size:18px}
+  .portfolio-note{font-size:10px}
+  .social-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+  .social-card{min-height:160px;padding:22px 18px;gap:13px}
+  .social-card .social-icon{width:48px;height:48px}
+  .social-text strong{font-size:14px}
+  .social-text small{font-size:10px}
+  .secondary-link{min-height:52px;font-size:12px}
+  .contact-options{gap:13px}
+  .contact-option{padding:18px 16px;min-height:82px}
+  .contact-option strong{font-size:12px}
+  .contact-option small{font-size:9px}
+  .map-address{padding:22px}
+  .map-address strong{font-size:15px}
+  .map-address small{font-size:11px}
+  .map-grid{gap:15px;margin-top:15px}
+  .map-button{min-height:155px}
+  .map-button strong{font-size:14px}
+  .map-button small{font-size:10px}
+  .booking-strip{padding:66px 0 70px;gap:54px}
+  .booking-strip p{max-width:560px;font-size:13px}
+  .bottom-cta{min-height:60px;padding:0 24px;font-size:10px}
+  .app-footer{min-height:92px;font-size:9px}
+}
+@media (min-width: 901px) and (max-width: 1100px) {
+  .card-app{padding-left:48px;padding-right:48px}
+  .hero-card h1{font-size:clamp(76px,8.5vw,94px)}
+}
